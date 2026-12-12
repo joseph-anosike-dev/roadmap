@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1b1b">
+<meta name="color-scheme" content="light dark">
+<title>Roadmap</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f0e8;--bg2:#e9e3d6;--fg:#1b1b1b;--dk:#1b1b1b;--dkfg:#f4f0e8;--red:#7a1418;--gold:#b8964a;--mute:#6b665c;
+--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--bg2:#212121;--fg:#ece7dc;--dk:#0a0a0a;--red:#a82a30;--mute:#a39d90}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--sans);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{background:var(--dk);color:var(--dkfg);padding:14px 18px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--gold)}
+header small{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:10px}
+header h1{font:700 26px var(--serif);letter-spacing:.04em}
+.seal{width:42px;height:42px;border-radius:50%;background:var(--red);border:2px solid var(--gold);display:grid;place-items:center;font:700 18px var(--serif);color:var(--dkfg);box-shadow:0 0 0 3px var(--dk),0 0 0 4px var(--gold)}
+main{flex:1;overflow-y:auto;padding:18px 16px 24px}
+nav{display:flex;background:var(--dk);border-top:1px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:#9a948a;padding:11px 0 9px;font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;border-bottom:3px solid transparent}
+nav button.on{color:var(--gold);border-bottom-color:var(--red)}
+h2{font:700 22px/1.15 var(--serif)}
+h3.rule{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+h3.rule::after{content:"";flex:1;height:1px;background:var(--gold)}
+small.k{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.hero{background:var(--dk);color:var(--dkfg);display:flex;gap:16px;align-items:center;padding:18px;border:3px double var(--gold);position:relative}
+.hero p{color:#cfc8b8;font-size:13.5px;margin-top:6px}
+.ring{--p:0;flex:none;width:86px;height:86px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),#3a3a3a 0);display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--dk)}
+.ring b{position:relative;font:700 20px var(--serif);color:var(--dkfg)}
+.rhythm{display:flex;height:34px;border:1px solid var(--fg)}
+.rhythm i{display:grid;place-items:center;font:600 10px var(--sans);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--dkfg)}
+.legend{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:5px}
+.stage{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:8px;border:1px solid var(--fg)}
+.stage .n{font:700 28px var(--serif);width:30px;text-align:center}
+.stage b{display:block;font-size:14px}.stage span{font-size:12px}
+.stage.on{background:var(--red);color:var(--dkfg);border-color:var(--red);box-shadow:4px 4px 0 var(--gold)}
+.stage.lock{border-style:dashed;color:var(--mute);background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(27,27,27,.04) 8px 16px)}
+.stage em{margin-left:auto;font:700 9px var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;border:1px solid currentColor;padding:3px 6px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dotted var(--gold);cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--fg);background:var(--bg);margin-top:1px;position:relative}
+.chk input:checked{background:var(--red);border-color:var(--red)}
+.chk input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:11px;border:solid var(--gold);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--gold)}
+.btn{background:var(--dk);color:var(--gold);border:1px solid var(--gold);padding:9px 14px;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-top:12px}
+.btn.red{background:var(--red);color:var(--dkfg)}
+.bar{height:8px;background:var(--bg2);border:1px solid var(--fg);margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--red);border-right:3px solid var(--gold)}
+/* path rail */
+.rail{position:relative;padding-left:46px}
+.rail::before{content:"";position:absolute;left:17px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--gold)) center/2px 100% no-repeat}
+details.ph{position:relative;margin-bottom:14px;background:var(--bg2);border-left:4px solid var(--fg)}
+details.ph[open]{border-left-color:var(--red)}
+details.ph.done{border-left-color:var(--gold)}
+summary{list-style:none;padding:12px 14px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.disc{position:absolute;left:-46px;top:8px;width:36px;height:36px;border-radius:50%;background:var(--dk);color:var(--gold);border:2px solid var(--gold);display:grid;place-items:center;font:700 15px var(--serif)}
+details.done .disc{background:var(--gold);color:#1b1b1b}
+details[open] .disc{background:var(--red);color:var(--dkfg)}
+summary b{font:700 16px var(--serif);display:block}
+summary span{font-size:11.5px;color:var(--mute)}
+.body{padding:0 14px 14px}
+.body p{font-size:13px;margin:8px 0}.body p u{text-decoration:none;font-weight:700;color:var(--red);font-size:10px;letter-spacing:.16em;text-transform:uppercase;display:block}
+.gate{position:relative;margin:2px 0 22px -46px;padding:12px 14px 12px 46px;background:var(--red);color:var(--dkfg);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+.gate span{display:block;font:400 11px var(--sans);letter-spacing:0;text-transform:none;opacity:.85}
+textarea,input[type=text]{width:100%;background:var(--bg);border:1px solid var(--fg);padding:10px;font:14px var(--sans);color:var(--fg);margin-bottom:8px;border-radius:0}
+textarea{min-height:64px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--gold)}
+.ent{border-left:4px solid var(--red);padding:8px 12px;margin-bottom:10px;background:var(--bg2);font-size:13px}
+.ent time{font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.ent b{color:var(--mute);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.ent button{float:right;background:none;border:0;color:var(--mute);font-size:16px}
+.empty{color:var(--mute);font:italic 14px var(--serif);padding:8px 0}
+.note{font-size:12px;color:var(--mute);margin:8px 0 12px}
+</style>
+</head>
+<body>
+<header><div><small id="hs">Stage 1 · Active</small><h1>Roadmap</h1></div><div class="seal">I</div></header>
+<main id="v"></main>
+<nav id="nav"></nav>
+<script>
+const PH=[
+{n:"Foundations",w:"Wk 1–2",k:"Git · Linux CLI · DevTools",o:"Run a clean branch → PR → merge flow and navigate a codebase without AI.",t:["20 Git scenarios incl. conflicts and rebase","Shell scripts with grep, find, pipes","Vibecode audit: annotate one AI-built app, list what I can't explain","Explain its request lifecycle aloud, 5 min, no notes"]},
+{n:"JS, TypeScript, React",w:"Wk 3–10",k:"Closures · event loop · TS strict · hooks · TanStack Query",o:"Build a typed, tested React app from an empty folder and explain every re-render.",t:["Rebuild Promise.all, debounce, event emitter","P1: ~300-line reactive UI library with tests","P2: typed, tested, accessible React app","Fix 5 planted React bugs in 90 min, no AI"]},
+{n:"Backend, SQL, Auth",w:"Wk 11–20",k:"HTTP · Node · REST · PostgreSQL · sessions/JWT · Vitest",o:"Design schema and API from a requirement; implement, test, secure end to end.",t:["Raw Node http server: routing, body parsing","3NF schema + EXPLAIN ANALYZE before/after indexes","Reproduce and fix a race condition and a SQL injection","Hand-built auth: register, login, reset","P4 Flagship #1 deployed with 5–10 real users"]},
+{n:"Production Engineering",w:"Wk 21–28",k:"Docker · GitHub Actions · Nginx · Linux · logging",o:"Take any app from git push to monitored HTTPS deployment.",t:["Dockerise P4 (multi-stage) and run with Compose","CI: lint → typecheck → test → build → deploy","Break it (DB down, bad migration); write postmortem","Rebuild the deployment from README in under 2 hrs"],gate:1},
+{n:"AI Engineering",w:"Mo 8–10",k:"Tool calling · embeddings · pgvector · RAG · evals",o:"Ship an AI feature with evals and justify its failure handling.",t:["Cosine search + tiny vector index by hand","RAG pipeline with recall@k metric","Plant and mitigate prompt injection and hallucination","P6 Flagship #2 with eval suite and cost dashboard"]},
+{n:"Systems Depth",w:"Mo 10–16",k:"OS · architecture · DB internals · TCP/IP · C",o:"Explain URL → pixels at packet, process and DB level.",t:["Toy shell (fork/exec/pipes)","HTTP/1.1 server over raw sockets","Annotate a full HTTPS capture in Wireshark","P7 mini-db with WAL and crash-recovery tests"]},
+{n:"Distributed Systems",w:"Mo 14–22",k:"Caching · queues · consistency · Raft · load tests",o:"Produce and defend a scaled system design with failure analysis.",t:["Load-test until it breaks; fix with numbers","Cause and fix a Redis cache stampede","Job queue with retries and dead-letter queue","P9 Flagship #3 with chaos tests and design doc"]},
+{n:"Cybersecurity",w:"Mo 16–24",k:"OWASP · STRIDE · crypto basics · defensive labs",o:"Review a PR for security flaws and justify mitigations.",t:["Exploit then patch 10 vulns in a vulnerable app","STRIDE threat model of two flagships","PortSwigger labs with root-cause write-ups","P12 security review of my own flagship"]},
+{n:"Data Science & ML",w:"Mo 20–30",k:"Python · stats · pandas · scikit-learn · PyTorch",o:"Frame a problem, build a baseline, and evaluate it honestly.",t:["Linear/logistic regression with NumPy only","End-to-end dataset: clean, model, state limitations","Demonstrate data leakage and show metrics lying","P13 deployed prediction service"]}];
+const RDY=["TypeScript + React app built without AI scaffolding","Node REST API: validation, errors, pagination, auth, rate limiting","PostgreSQL: schema, indexes, transactions, query plans","Unit + integration tests; CI on every push","Git/PR workflow with meaningful history","Containerised app deployed publicly with a runnable README","Security basics: hashing, validation, secrets, OWASP Top 10","3 written debug reports with root causes","DSA: ~100+ problems explained with complexity","5-minute walkthrough of my flagship project","Flagship project with real users or a real client"];
+const GATE=["I can explain every function and why it's structured so","I can name one alternative design and why I rejected it","I can name 3 ways it fails and how I'd detect each","I wrote at least one test for it myself","I can change it for a new requirement without AI"];
+const S2=["12+ months of consistent Stage 1 income","1+ year of professional production experience","6 months of living expenses saved","10 customers interviewed, 3 willing to pay or pilot","A distribution plan I can execute","I can build and operate the MVP myself"];
+const S3=["12+ months of stable income","Emergency fund of 3–6 months complete","No high-interest consumer debt","Surplus I can leave untouched 5+ years","Written investment policy statement"];
+const RH=[["Build",9,"#7a1418"],["Study",3.5,"#3a3a3a"],["DSA",3.5,"#6b665c"],["Docs",2,"#b8964a"]];
+let S;try{S=JSON.parse(localStorage.getItem("rm")||"{}")}catch(e){S={}}
+S.c=S.c||{};S.j=S.j||[];S.i=S.i||"";
+const save=()=>{try{localStorage.setItem("rm",JSON.stringify(S))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ck=(k,t)=>`<label class="chk"><input type="checkbox" data-k="${k}"${S.c[k]?" checked":""}><span>${t}</span></label>`;
+const cnt=ks=>ks.filter(k=>S.c[k]).length;
+const pk=i=>PH[i].t.map((_,j)=>`p${i}.${j}`);
+let tab="today",open=-1;
+function cur(){for(let i=0;i<PH.length;i++){const j=pk(i).findIndex(k=>!S.c[k]);if(j>-1)return[i,j]}return[PH.length-1,-1]}
+const V={
+today(){const all=PH.flatMap((_,i)=>pk(i)),pct=Math.round(cnt(all)/all.length*100),[i,j]=cur(),tot=RH.reduce((a,r)=>a+r[1],0);
+return`<div class="hero"><div class="ring" style="--p:${pct}"><b>${pct}%</b></div><div><small class="k">Now · Phase ${i}</small><h2>${PH[i].n}</h2><p>${j>-1?"Next: "+PH[i].t[j]:"Roadmap complete."}</p></div></div>
+<h3 class="rule">Weekly rhythm · ${tot} hrs</h3>
+<div class="rhythm">${RH.map(r=>`<i style="flex:${r[1]};background:${r[2]}">${r[0]}</i>`).join("")}</div>
+<div class="legend">${RH.map(r=>`<span>${r[0]} ${r[1]}h</span>`).join("")}</div>
+<h3 class="rule">Three stages</h3>
+<div class="stage on"><span class="n">I</span><div><b>High-income skill</b><span>All effort goes here</span></div><em>Active</em></div>
+<div class="stage lock"><span class="n">II</span><div><b>Scalable business</b><span>Idea log only</span></div><em>Locked</em></div>
+<div class="stage lock"><span class="n">III</span><div><b>High-return investments</b><span>Financial literacy only</span></div><em>Locked</em></div>
+<h3 class="rule">Explain-back gate</h3>
+<p class="note">Before merging anything AI-assisted:</p>${GATE.map((t,x)=>ck("g"+x,t)).join("")}
+<button class="btn" data-a="rg">Reset gate</button>`},
+path(){let h='<div class="rail">';PH.forEach((p,i)=>{const ks=pk(i),d=cnt(ks);
+h+=`<details class="ph${d==ks.length?" done":""}" data-i="${i}"${open==i?" open":""}><summary><span class="disc">${i}</span><b>${p.n}</b><span>${p.w} · ${d}/${ks.length} tasks</span></summary><div class="body"><p><u>Stack</u>${p.k}</p>${p.t.map((t,j)=>ck(ks[j],t)).join("")}<p><u>Independent outcome</u>${p.o}</p></div></details>`;
+if(p.gate)h+=`<div class="gate">Employability threshold<span>Apply, freelance, earn. Do not wait for Phase 4.</span></div>`});return h+"</div>"},
+ready(){const d=cnt(RDY.map((_,i)=>"r"+i)),pc=Math.round(d/RDY.length*100);
+return`<small class="k">Month 6–8 target</small><h2>Employability threshold</h2><div class="bar"><i style="width:${pc}%"></i></div><p class="note">${d} of ${RDY.length} proven · ${pc}%. Tick only what you can do with AI off.</p>${RDY.map((t,i)=>ck("r"+i,t)).join("")}`},
+stages(){return`<small class="k">Unlock criteria</small><h2>Stage II · Business</h2><p class="note">Locked. Allowed now: an idea log, under an hour a week, no coding.</p>${S2.map((t,i)=>ck("a"+i,t)).join("")}
+<h3 class="rule">Idea log</h3><textarea id="idea" placeholder="Problem · who suffers · how they cope today · would they pay?">${esc(S.i)}</textarea>
+<h2 style="margin-top:28px">Stage III · Investments</h2><p class="note">Locked. No speculation, no promised returns. Not financial advice.</p>${S3.map((t,i)=>ck("b"+i,t)).join("")}`},
+journal(){return`<small class="k">5 lines minimum</small><h2>Engineering journal</h2><div style="margin-top:14px"><textarea id="j0" placeholder="Did"></textarea><textarea id="j1" placeholder="Stuck on / confusion"></textarea><textarea id="j2" placeholder="Learned"></textarea><input type="text" id="j3" placeholder="AI used for (could I have done it alone?)"><button class="btn red" data-a="aj">Save entry</button></div>
+<h3 class="rule">Entries</h3>${S.j.length?S.j.map((e,i)=>`<div class="ent"><button data-a="dj" data-i="${i}">×</button><time>${e.d}</time>${[["Did",e.a],["Stuck",e.b],["Learned",e.c],["AI",e.e]].filter(x=>x[1]).map(x=>`<p><b>${x[0]}</b> ${esc(x[1])}</p>`).join("")}</div>`).join(""):'<p class="empty">Nothing yet. Write what you did, not what you watched.</p>'}`}};
+const TABS=[["today","Today"],["path","Path"],["ready","Ready"],["stages","Stages"],["journal","Journal"]];
+function draw(){document.getElementById("v").innerHTML=V[tab]();document.getElementById("nav").innerHTML=TABS.map(t=>`<button data-t="${t[0]}"${t[0]==tab?' class="on"':""}>${t[1]}</button>`).join("")}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-t]"),a=e.target.closest("[data-a]");
+if(t){tab=t.dataset.t;draw();document.getElementById("v").scrollTop=0}
+if(a){const x=a.dataset.a;
+if(x=="rg"){GATE.forEach((_,i)=>delete S.c["g"+i])}
+if(x=="aj"){const v=[0,1,2,3].map(i=>document.getElementById("j"+i).value.trim());if(!v.some(Boolean))return;S.j.unshift({d:new Date().toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}),a:v[0],b:v[1],c:v[2],e:v[3]})}
+if(x=="dj"&&confirm("Delete this entry?"))S.j.splice(+a.dataset.i,1);
+save();draw()}});
+document.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){e.target.checked?S.c[k]=1:delete S.c[k];save();draw()}});
+document.addEventListener("input",e=>{if(e.target.id=="idea"){S.i=e.target.value;save()}});
+document.addEventListener("toggle",e=>{if(e.target.dataset&&e.target.dataset.i!==undefined&&e.target.tagName=="DETAILS")open=e.target.open?+e.target.dataset.i:(open==+e.target.dataset.i?-1:open)},true);
+draw();
+</script>
+</body>
+</html>
