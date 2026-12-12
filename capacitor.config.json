@@ -1,0 +1,6 @@
+{
+  "appId": "com.roadmap.companion",
+  "appName": "Roadmap",
+  "webDir": "www",
+  "android": { "backgroundColor": "#f4f0e8" }
+}
